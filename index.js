@@ -19,7 +19,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
     try {
-        await client.connect();
+        
 
         const db = client.db("Meals-Collection");
         const mealsCollection = db.collection("meals");
@@ -56,7 +56,7 @@ async function run() {
                 // Check if the user already exists
                 const existing = await usersCollection.findOne({ email: user.email });
                 if (existing) {
-                    return res.status(409).json({ message: 'User already exists' });
+                    return res.status(401).json({ message: 'User already exists' });
                 }
 
                 // Set default values (in case client doesn’t send them)
@@ -75,33 +75,19 @@ async function run() {
             }
         });
 
-        app.get('/users/role', async (req, res) => {
-            const email = req.query.email;
-            if (!email) return res.status(400).json({ message: 'Email is required' });
+        // app.get('/users/role', async (req, res) => {
+        //     const email = req.query.email;
+        //     if (!email) return res.status(400).json({ message: 'Email is required' });
 
-            const user = await usersCollection.findOne({ email });
-            if (!user) return res.status(404).json({ message: 'User not found' });
+        //     const user = await usersCollection.findOne({ email });
+        //     if (!user) return res.status(404).json({ message: 'User not found' });
 
-            res.json({ role: user.role });
-        });
-
-
-
-
-        // app.post('/users', async (req, res) => {
-        //     const user = req.body;
-        //     if (user.email === 'mohammedamir5949@gmail.com') {
-        //         user.role = 'admin';
-        //     } else {
-        //         user.role = 'user';
-        //     }
-        //     const existingUser = await usersCollection.findOne({ email: user.email });
-        //     if (existingUser) {
-        //         return res.status(409).json({ message: 'User already exists' });
-        //     }
-        //     const result = await usersCollection.insertOne(user);
-        //     res.send(result);
+        //     res.json({ role: user.role });
         // });
+
+
+
+
 
         app.put('/user/admin/:id', async (req, res) => {
             const id = req.params.id;
