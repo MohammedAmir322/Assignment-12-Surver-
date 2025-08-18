@@ -56,8 +56,9 @@ async function run() {
                 // Check if the user already exists
                 const existing = await usersCollection.findOne({ email: user.email });
                 if (existing) {
-                    return res.status(401).json({ message: 'User already exists' });
+                    return 
                 }
+// console.log("work");
 
                 // Set default values (in case client doesn’t send them)
                 user.role = user.role || 'user';
@@ -75,15 +76,15 @@ async function run() {
             }
         });
 
-        // app.get('/users/role', async (req, res) => {
-        //     const email = req.query.email;
-        //     if (!email) return res.status(400).json({ message: 'Email is required' });
+        app.get('/users/role', async (req, res) => {
+            const email = req.query.email;
+            if (!email) return res.status(400).json({ message: 'Email is required' });
 
-        //     const user = await usersCollection.findOne({ email });
-        //     if (!user) return res.status(404).json({ message: 'User not found' });
+            const user = await usersCollection.findOne({ email });
+            if (!user) return res.status(404).json({ message: 'User not found' });
 
-        //     res.json({ role: user.role });
-        // });
+            res.json({ role: user.role });
+        });
 
 
 
@@ -486,8 +487,10 @@ async function run() {
 
         // -------------------- USER PACKAGE ROUTES --------------------
 
-        app.patch("/:id/package", async (req, res) => {
+        app.patch("/users/:id/package", async (req, res) => {
             const userId = req.params.id;
+            // console.log(userId);
+            
             const { package: userPackage } = req.body;
             try {
                 const result = await usersCollection.updateOne(
@@ -524,7 +527,7 @@ async function run() {
         // -------------------- UPCOMING MEALS ROUTES --------------------
 
         app.get('/upcoming-meals', async (req, res) => {
-            console.log("work");
+            // console.log("work");
 
             try {
                 const meals = await UpcomingMealCollection.find().toArray();
@@ -566,3 +569,4 @@ run().catch(console.dir);
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+
